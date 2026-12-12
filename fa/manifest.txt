@@ -1,0 +1,9 @@
+fa/espeak-ng-data/fa_dict 292423 960d32cd4e5519dd74f623420377a948
+fa/espeak-ng-data/intonations 2040 e38782c14ea20788748c34f2bbe0a2f7
+fa/espeak-ng-data/lang/ira/fa 90 fe96a9252b7c1f5822d62cd959587027
+fa/espeak-ng-data/phondata 550424 8db09d001656a81da4f55313bb287158
+fa/espeak-ng-data/phonindex 39074 800850945e8d01111a01afb6085dea0a
+fa/espeak-ng-data/phontab 55796 98f469cb1e939a1b89ae8dc88ba41a35
+fa/manifest.txt 399 ad7477d270ab7e9081deda6a08b806da
+fa/model.onnx 63153775 54a417e321c1fad75d0343cf1a3f3e46
+fa/tokens.txt 940 79ff2bba9f7abed4dd69d72d328cc4cc
