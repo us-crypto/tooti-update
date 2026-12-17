@@ -1,0 +1,12 @@
+hd/duration_predictor.onnx 3700147 f85f44db6dcf2a5ceb99fe8ee297620d
+hd/text_encoder.onnx 36416150 94ee39e5d93fd5d590c1b158c20f35fc
+hd/tts.json 8253 ccd1012302c3eef729dd5835fd6f2129
+hd/unicode_indexer.bin 262144 d40f8079db08a219dc13510481672c93
+hd/vector_estimator.onnx.md5 33 c39829d7bb37d655d9b4d987f27e2c50
+hd/vector_estimator.onnx.part0 90000000 e390eec8ef3185e0d179068ea38eb46b
+hd/vector_estimator.onnx.part1 90000000 64e63930224b902a5569836dd2d64d3b
+hd/vector_estimator.onnx.part2 76534781 a6ccec6e520e68b2af3732eaaaca8353
+hd/vocoder.onnx.md5 33 26248642e376619f083e44b5b561c289
+hd/vocoder.onnx.part0 90000000 0e43a71c3f42c23d0fe3c1a6731b271d
+hd/vocoder.onnx.part1 11424195 c9654836a5a57371b560ea9c56d2457b
+hd/voice.bin 517168 a90a0e19b45c5399415afbd6941df8d7
