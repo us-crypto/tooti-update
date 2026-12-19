@@ -1,0 +1,34 @@
+name: HD voice files
+# Puts the full-quality natural voice (Supertonic 3, unquantized) into the voices branch under hd/.
+# Files over 95 MB are split into .partN pieces (GitHub's file limit); the app joins them after download.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the model
+        run: |
+          set -e
+          mkdir -p out/hd && cd out/hd
+          for f in duration_predictor text_encoder vector_estimator vocoder; do
+            curl -sSfL -o $f.onnx "https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/$f.onnx"
+          done
+          for f in tts.json unicode_indexer.bin voice.bin; do
+            curl -sSfL -o $f "https://raw.githubusercontent.com/${{ github.repository }}/voices/$f"
+          done
+          ls -la
+          for f in *.onnx; do
+            if [ $(stat -c %s $f) -gt 95000000 ]; then split -b 90000000 -d -a 1 $f $f.part; md5sum $f | cut -d' ' -f1 > $f.md5; rm $f; fi
+          done
+          cd .. && find hd -type f ! -name manifest.txt | sort | while read f; do echo "$f $(stat -c %s "$f") $(md5sum "$f" | cut -d' ' -f1)"; done > hd/manifest.txt
+          cat hd/manifest.txt
+      - name: Commit to the voices branch
+        run: |
+          set -e
+          git config --global user.name "M.S."
+          git config --global user.email "us-crypto@users.noreply.github.com"
+          git clone --depth 1 --branch voices "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v
+          rm -rf v/hd && cp -r out/hd v/hd
+          cd v && git add hd && git commit -qm "HD voice files" && git push -q

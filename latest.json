@@ -1,0 +1,72 @@
+{
+  "version": "1.0.5",
+  "versionCode": 1000005,
+  "apk": "tootilango.apk",
+  "size": 58470535,
+  "sha256": "6942db83840f465886d232a3cee6c7de79b88df368aa5cfae8c9e43670378d00",
+  "notes": "Video calls with the real AI teacher, clearer plans, a thermometer in the app's colours, and the natural voice now stays on every phone",
+  "notesFa": "تماس تصویری با مربی هوش مصنوعی واقعی، اشتراک‌های واضح‌تر، دماسنج هم‌رنگ برنامه، و صدای طبیعی حالا روی همه‌ی گوشی‌ها می‌مونه",
+  "minVersionCode": 1000005,
+  "published": "2026-12-19T00:59:45.718Z",
+  "limits": {
+    "freeMessages": 0,
+    "premiumMessages": 0,
+    "goldMessages": 15,
+    "platinumMessages": 150,
+    "freeVoiceSeconds": 120,
+    "premiumVoiceSeconds": 480,
+    "goldVoiceSeconds": 120,
+    "platinumVoiceSeconds": 2400,
+    "freeTurns": 5,
+    "premiumTurns": 8,
+    "goldTurns": 12,
+    "platinumTurns": 20,
+    "freeRepeatsPerDay": 1,
+    "premiumRepeatsPerDay": 5,
+    "goldRepeatsPerDay": 15,
+    "platinumRepeatsPerDay": 30,
+    "freeUnits": 3,
+    "freeReplySteps": 2,
+    "freeGames": 5,
+    "premiumGames": 999,
+    "goldGames": 999,
+    "platinumGames": 999,
+    "adsPerPack": 3,
+    "packMessages": 0,
+    "packSeconds": 60,
+    "packRepeats": 1,
+    "packGames": 0,
+    "maxPacksPerDay": 3,
+    "adGameRounds": 1,
+    "interstitialEvery": 1,
+    "interstitialGapMinutes": 3,
+    "interstitialMaxPerDay": 10,
+    "adQuietDays": 1,
+    "memberAds": 1,
+    "goldWeeklyMessages": 15
+  },
+  "prices": {
+    "tooti_premium_1m": 299000,
+    "tooti_premium_12m": 2990000,
+    "tooti_gold_1m": 549000,
+    "tooti_gold_12m": 5490000,
+    "tooti_platinum_1m": 1390000,
+    "tooti_platinum_12m": 13900000,
+    "tooti_premium_3m": 789000,
+    "tooti_supporter": 1990000
+  },
+  "stores": {
+    "bazaar": {
+      "version": "1.0.3",
+      "versionCode": 1000003,
+      "minVersionCode": null
+    },
+    "myket": {
+      "version": "0.1.29",
+      "versionCode": 1029,
+      "minVersionCode": null
+    }
+  },
+  "cloud": "https://tooti.msapps.workers.dev",
+  "forceFrom": 1000004
+}
