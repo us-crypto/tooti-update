@@ -1,0 +1,79 @@
+{
+  "version": "1.0.16",
+  "versionCode": 1000016,
+  "apk": "tootilango.apk",
+  "size": 59165971,
+  "sha256": "483cbeafb74f212bba89e481ab4aa48ffb132faafe2e61424b7257970dc6acc3",
+  "notes": "The voices of all lessons now come as one small download per language: a minute or two instead of a long wait.",
+  "notesFa": "صدای همه‌ی درس‌ها حالا یک دانلود کوچیک برای هر زبانه: یکی دو دقیقه به جای انتظار طولانی.",
+  "minVersionCode": null,
+  "published": "2026-12-25T23:44:56.028Z",
+  "limits": {
+    "freeMessages": 0,
+    "premiumMessages": 0,
+    "goldMessages": 15,
+    "platinumMessages": 150,
+    "freeVoiceSeconds": 120,
+    "premiumVoiceSeconds": 480,
+    "goldVoiceSeconds": 1200,
+    "platinumVoiceSeconds": 2400,
+    "freeTurns": 5,
+    "premiumTurns": 8,
+    "goldTurns": 12,
+    "platinumTurns": 20,
+    "freeRepeatsPerDay": 1,
+    "premiumRepeatsPerDay": 5,
+    "goldRepeatsPerDay": 15,
+    "platinumRepeatsPerDay": 30,
+    "freeUnits": 3,
+    "freeReplySteps": 2,
+    "freeGames": 5,
+    "premiumGames": 999,
+    "goldGames": 999,
+    "platinumGames": 999,
+    "adsPerPack": 3,
+    "packMessages": 0,
+    "packSeconds": 60,
+    "packRepeats": 1,
+    "packGames": 0,
+    "maxPacksPerDay": 3,
+    "adGameRounds": 1,
+    "interstitialEvery": 1,
+    "interstitialGapMinutes": 3,
+    "interstitialMaxPerDay": 10,
+    "adQuietDays": 1,
+    "memberAds": 1,
+    "goldWeeklyMessages": 15,
+    "goldCallSeconds": 120
+  },
+  "prices": {
+    "tooti_premium_1m": 299000,
+    "tooti_premium_12m": 2990000,
+    "tooti_gold_1m": 549000,
+    "tooti_gold_12m": 5490000,
+    "tooti_platinum_1m": 1390000,
+    "tooti_platinum_12m": 13900000,
+    "tooti_premium_3m": 789000,
+    "tooti_supporter": 1990000
+  },
+  "stores": {
+    "bazaar": {
+      "version": "1.0.6",
+      "versionCode": 1000006,
+      "minVersionCode": 1000006
+    },
+    "myket": {
+      "version": "1.0.6",
+      "versionCode": 1000006,
+      "minVersionCode": 1000006
+    }
+  },
+  "cloud": "https://tooti.msapps.workers.dev",
+  "forceFrom": 1000006,
+  "patches": {
+    "1000015": {
+      "file": "from-1000015.patch",
+      "size": 13802315
+    }
+  }
+}
