@@ -1,0 +1,84 @@
+name: Finished voices
+# Makes the lessons' sounds once, so phones only download them. Starts when lines.json changes.
+on:
+  push:
+    branches: [voices-make]
+permissions:
+  contents: write
+concurrency: voices-make
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      packs: ${{ steps.p.outputs.packs }}
+    steps:
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json
+          langs = ['en', 'de', 'fr', 'es', 'ru', 'tr', 'ko']
+          # The teachers' own voices first.
+          print('packs=' + json.dumps(['fa-0'] + [f'{l}-{s}' for s in (3, 0, 7, 9, 'pod', 1, 6, 2, 4, 8) for l in langs]))
+          P
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        pack: ${{ fromJSON(needs.plan.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: models
+          key: voice-models-1
+      - name: Voice files
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          B="https://raw.githubusercontent.com/${{ github.repository }}/voices"
+          mkdir -p models/hd models/fa
+          for f in duration_predictor.onnx text_encoder.onnx tts.json unicode_indexer.bin voice.bin vector_estimator.onnx.part0 vector_estimator.onnx.part1 vector_estimator.onnx.part2 vocoder.onnx.part0 vocoder.onnx.part1; do curl -fsSL --retry 5 -o "models/hd/$f" "$B/hd/$f"; done
+          cd models/hd && cat vector_estimator.onnx.part? > vector_estimator.onnx && cat vocoder.onnx.part? > vocoder.onnx && rm *.part?
+          echo "428f5049ec50656cee53399c333763df  vector_estimator.onnx" | md5sum -c -
+          echo "68e5b768810cb3c2cf7a27f3ce2494e3  vocoder.onnx" | md5sum -c -
+          cd ../fa && curl -fsSL --retry 5 -o model.onnx "$B/fa2/model.onnx" && curl -fsSL --retry 5 -o tokens.txt "$B/fa2/tokens.txt"
+      - run: |
+          pip install -q sherpa-onnx==2.0.1 numpy
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: python make.py ${{ matrix.pack }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.pack }}
+          path: out/*.zip
+          compression-level: 0
+          retention-days: 3
+  publish:
+    needs: make
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packs
+          merge-multiple: true
+      - name: Into the voices branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls packs | wc -l
+          git clone -q --depth 1 --filter=blob:none --no-checkout -b voices "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" v
+          cd v && git reset -q
+          for f in ../packs/*.zip; do
+            n=$(basename "$f")
+            git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),packs/$n"
+            echo "$n $(stat -c %s "$f") $(md5sum < "$f" | cut -d' ' -f1)"
+          done | sort > ../manifest.txt
+          cat ../manifest.txt
+          git update-index --add --cacheinfo "100644,$(git hash-object -w ../manifest.txt),packs/manifest.txt"
+          git -c user.name="Tooti build" -c user.email="build@tooti.app" commit -qm "Finished lesson voices"
+          git push -q origin voices
