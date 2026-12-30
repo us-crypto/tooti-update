@@ -5,6 +5,7 @@ import numpy as np, sherpa_onnx
 pack = sys.argv[1]
 only = int(sys.argv[2]) if len(sys.argv) > 2 else None
 lang, which = pack.split('-')
+PART = '-words1'  # an extra part: only the new lines, next to the first packs
 data = json.load(open('lines.json'))[lang]
 M = os.environ.get('MODELS', 'models/')
 
@@ -59,7 +60,7 @@ else:
 jobs = jobs[:only]
 os.makedirs('out', exist_ok=True)
 names, bad, seconds, t0 = set(), [], 0, time.time()
-with zipfile.ZipFile(f'out/{pack}.zip', 'w', zipfile.ZIP_STORED) as z:
+with zipfile.ZipFile(f'out/{pack}{PART}.zip', 'w', zipfile.ZIP_STORED) as z:
     for sid, text, sounds in jobs:
         name = key(['rv1', lang, sid, text]) + '.ogg'
         if name in names:
@@ -78,7 +79,7 @@ with zipfile.ZipFile(f'out/{pack}.zip', 'w', zipfile.ZIP_STORED) as z:
         pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
         ogg = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '24k', '-application', 'audio', '-f', 'ogg', '-'], input=pcm, capture_output=True, check=True).stdout
         z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), ogg)
-size = os.path.getsize(f'out/{pack}.zip')
+size = os.path.getsize(f'out/{pack}{PART}.zip')
 print(f'{pack}: {len(names)} sounds, {seconds / 60:.0f} min of speech, {size / 1e6:.1f} MB, made in {(time.time() - t0) / 60:.0f} min, left out {len(bad)} {bad[:5]}')
 if len(bad) > max(3, len(jobs) * 0.01):
     sys.exit('too many bad sounds')

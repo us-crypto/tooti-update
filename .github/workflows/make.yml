@@ -18,7 +18,7 @@ jobs:
           import json
           langs = ['en', 'de', 'fr', 'es', 'ru', 'tr', 'ko']
           # The teachers' own voices first.
-          print('packs=' + json.dumps(['fa-0'] + [f'{l}-{s}' for s in (3, 0, 7, 9, 'pod', 1, 6, 2, 4, 8) for l in langs]))
+          print('packs=' + json.dumps(['fa-0'] + [f'{l}-{s}' for s in (3, 0, 7, 9, 1, 6, 2, 4, 8) for l in langs]))
           P
   make:
     needs: plan
@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 20
       matrix:
         pack: ${{ fromJSON(needs.plan.outputs.packs) }}
     steps:
@@ -59,6 +59,7 @@ jobs:
           retention-days: 3
   publish:
     needs: make
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -77,7 +78,8 @@ jobs:
             n=$(basename "$f")
             git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),packs/$n"
             echo "$n $(stat -c %s "$f") $(md5sum < "$f" | cut -d' ' -f1)"
-          done | sort > ../manifest.txt
+          done > ../new.txt
+          (git show HEAD:packs/manifest.txt; cat ../new.txt) | sort -u > ../manifest.txt
           cat ../manifest.txt
           git update-index --add --cacheinfo "100644,$(git hash-object -w ../manifest.txt),packs/manifest.txt"
           git -c user.name="Tooti build" -c user.email="build@tooti.app" commit -qm "Finished lesson voices"
