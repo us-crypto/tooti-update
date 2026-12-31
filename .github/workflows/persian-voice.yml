@@ -1,0 +1,36 @@
+name: Persian voice files
+# Puts the offline Persian voice (Piper "fa_IR" for sherpa-onnx) into the voices branch, one file each,
+# with a manifest (name, size, md5) the app downloads from.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p work && cd work
+          NAME=$(gh api repos/k2-fsa/sherpa-onnx/releases/tags/tts-models --paginate -q '.assets[].name' | grep -E '^vits-piper-fa_IR-.*medium\.tar\.bz2$' | grep -E 'amir|gyro|reza' | head -1)
+          echo "model: $NAME"
+          curl -sSL -o m.tar.bz2 "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$NAME"
+          tar xjf m.tar.bz2
+          D=$(ls -d vits-piper-fa_IR-*/ | head -1)
+          mkdir -p ../out/fa/espeak-ng-data/lang/ira
+          cp "$D"/*.onnx ../out/fa/model.onnx
+          cp "$D"/tokens.txt ../out/fa/tokens.txt
+          for f in phondata phonindex phontab intonations fa_dict; do cp "$D/espeak-ng-data/$f" ../out/fa/espeak-ng-data/; done
+          cp "$D/espeak-ng-data/lang/ira/fa" ../out/fa/espeak-ng-data/lang/ira/fa || find "$D/espeak-ng-data/lang" -name fa -exec cp {} ../out/fa/espeak-ng-data/lang/ira/fa \;
+          cd ../out && find fa -type f | sort | while read f; do echo "$f $(stat -c %s "$f") $(md5sum "$f" | cut -d' ' -f1)"; done > fa/manifest.txt
+          cat fa/manifest.txt
+      - name: Commit to the voices branch
+        run: |
+          set -e
+          git config --global user.name "M.S."
+          git config --global user.email "us-crypto@users.noreply.github.com"
+          git clone --depth 1 --branch voices "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v
+          rm -rf v/fa && cp -r out/fa v/fa
+          cd v && git add fa && git commit -qm "Persian voice files" && git push -q
