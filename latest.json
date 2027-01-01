@@ -62,7 +62,7 @@
     "bazaar": {
       "version": "1.0.29",
       "versionCode": 1000029,
-      "minVersionCode": 1000029
+      "minVersionCode": 1000020
     },
     "myket": {
       "version": "1.0.6",
@@ -71,7 +71,7 @@
     }
   },
   "cloud": "https://tooti.msapps.workers.dev",
-  "forceFrom": 1000029,
+  "forceFrom": null,
   "patches": {
     "1000025": {
       "file": "from-1000025.patch",
