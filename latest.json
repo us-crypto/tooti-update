@@ -60,9 +60,9 @@
   },
   "stores": {
     "bazaar": {
-      "version": "1.0.20",
-      "versionCode": 1000020,
-      "minVersionCode": 1000020
+      "version": "1.0.29",
+      "versionCode": 1000029,
+      "minVersionCode": 1000029
     },
     "myket": {
       "version": "1.0.6",
