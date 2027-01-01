@@ -71,7 +71,7 @@
     }
   },
   "cloud": "https://tooti.msapps.workers.dev",
-  "forceFrom": 1000020,
+  "forceFrom": 1000029,
   "patches": {
     "1000025": {
       "file": "from-1000025.patch",
@@ -91,6 +91,10 @@
     }
   },
   "creditIn": [
+    "bazaar",
+    "myket"
+  ],
+  "threeIn": [
     "bazaar",
     "myket"
   ]
